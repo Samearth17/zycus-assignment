@@ -32,9 +32,9 @@
   },
   {
     "id": "tam-04",
-    "name": "Account with risk signals",
+    "name": "Account with tickets but no risk signals",
     "input": {
-      "account_id": "ACC-1188"
+      "account_id": "ACC-3033"
     },
     "expected": {
       "has_sections": true

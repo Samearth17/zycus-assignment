@@ -19,7 +19,10 @@ def _fallback_classification(subject: str, body: str, knowledge_context: str):
     if any(term in combined for term in ["sso", "login", "authenticate", "authentication"]):
         product_area = "Authentication"
         if any(term in combined for term in ["new user", "new joiner", "onboarding"]):
-            issue_category = "Onboarding"
+            if any(term in subject.lower() for term in ["how", "configure", "setup", "implement", "enable"]):
+                issue_category = "How-To"
+            else:
+                issue_category = "Onboarding"
         else:
             issue_category = "Integration"
     elif any(term in combined for term in ["billing", "invoice", "payment", "plan"]):

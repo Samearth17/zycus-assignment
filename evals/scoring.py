@@ -13,45 +13,52 @@ def evaluate_triage_case(case: Dict[str, Any]) -> Dict[str, Any]:
     service = TriageService()
     result = service.triage(**case["input"])
 
-    score = 0.0
+    expected = case.get("expected", {})
     components: Dict[str, float] = {}
     reasons: List[str] = []
 
-    expected = case.get("expected", {})
-    if expected.get("urgency"):
+    all_expected_met = True
+
+    if "urgency" in expected:
         if result.get("urgency") == expected["urgency"]:
-            score += 0.4
             components["urgency"] = 1.0
-        elif expected["urgency"] == "P4" and result.get("urgency") in {"P3", "P4"}:
-            score += 0.3
-            components["urgency"] = 0.75
         else:
             reasons.append(f"Expected urgency {expected['urgency']} but saw {result.get('urgency')}")
             components["urgency"] = 0.0
-    else:
-        components["urgency"] = 1.0
+            all_expected_met = False
 
-    if expected.get("issue_category"):
+    if "known_issue" in expected:
+        if result.get("known_issue") == expected["known_issue"]:
+            components["known_issue"] = 1.0
+        else:
+            reasons.append(f"Expected known_issue {expected['known_issue']} but saw {result.get('known_issue')}")
+            components["known_issue"] = 0.0
+            all_expected_met = False
+
+    if "issue_category" in expected:
         if result.get("issue_category") == expected["issue_category"]:
-            score += 0.4
             components["issue_category"] = 1.0
         else:
-            reasons.append(f"Expected issue category {expected['issue_category']} but saw {result.get('issue_category')}")
+            reasons.append(f"Expected issue_category {expected['issue_category']} but saw {result.get('issue_category')}")
             components["issue_category"] = 0.0
-    else:
-        components["issue_category"] = 1.0
+            all_expected_met = False
 
     if result.get("recommended_team") and result.get("draft_response"):
-        score += 0.2
         components["format"] = 1.0
     else:
         reasons.append("Missing responder team or draft response")
         components["format"] = 0.0
+        all_expected_met = False
+
+    if all_expected_met:
+        score = 1.0
+    else:
+        score = sum(components.values()) / len(components) if components else 0.0
 
     return {
         "id": case["id"],
         "name": case.get("name", case["id"]),
-        "passed": score >= 0.8,
+        "passed": all_expected_met,
         "quality_score": round(score, 3),
         "components": components,
         "reason": "; ".join(reasons) if reasons else "All required fields present",
@@ -63,14 +70,14 @@ def evaluate_tam_case(case: Dict[str, Any]) -> Dict[str, Any]:
     account_id = case["input"].get("account_id", "")
     result = service.build_account_brief(account_id)
 
-    score = 0.0
     components: Dict[str, float] = {}
     reasons: List[str] = []
     expected = case.get("expected", {})
 
+    all_expected_met = True
+
     if expected.get("error"):
         if result.get("error") == expected["error"]:
-            score += 1.0
             components["error_handling"] = 1.0
             return {
                 "id": case["id"],
@@ -82,42 +89,44 @@ def evaluate_tam_case(case: Dict[str, Any]) -> Dict[str, Any]:
             }
         reasons.append("Expected account lookup error but did not receive one")
         components["error_handling"] = 0.0
+        all_expected_met = False
     else:
         components["error_handling"] = 1.0
-        score += 0.3
 
     if expected.get("has_sections"):
         sections = result.get("sections", {})
         if sections.get("executive_summary") and sections.get("open_risks") and sections.get("recommended_tam_talking_points"):
-            score += 0.4
             components["sections"] = 1.0
         else:
             reasons.append("Missing required brief sections")
             components["sections"] = 0.0
-    else:
-        components["sections"] = 1.0
+            all_expected_met = False
 
-    if expected.get("has_risks") is False:
-        if not result.get("risk_flags"):
-            score += 0.3
-            components["risk_flags"] = 1.0
-        else:
-            reasons.append("Expected no risk flags but found some")
-            components["risk_flags"] = 0.0
-    elif expected.get("has_risks"):
-        if result.get("risk_flags"):
-            score += 0.3
-            components["risk_flags"] = 1.0
-        else:
-            reasons.append("Expected at least one risk flag")
-            components["risk_flags"] = 0.0
+    if "has_risks" in expected:
+        if expected.get("has_risks") is False:
+            if not result.get("risk_flags"):
+                components["risk_flags"] = 1.0
+            else:
+                reasons.append("Expected no risk flags but found some")
+                components["risk_flags"] = 0.0
+                all_expected_met = False
+        elif expected.get("has_risks"):
+            if result.get("risk_flags"):
+                components["risk_flags"] = 1.0
+            else:
+                reasons.append("Expected at least one risk flag")
+                components["risk_flags"] = 0.0
+                all_expected_met = False
+
+    if all_expected_met:
+        score = 1.0
     else:
-        components["risk_flags"] = 1.0
+        score = sum(components.values()) / len(components) if components else 0.0
 
     return {
         "id": case["id"],
         "name": case.get("name", case["id"]),
-        "passed": score >= 0.8,
+        "passed": all_expected_met,
         "quality_score": round(score, 3),
         "components": components,
         "reason": "; ".join(reasons) if reasons else "Brief generation completed successfully",
