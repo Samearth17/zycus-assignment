@@ -1,0 +1,53 @@
+[
+  {
+    "id": "tam-01",
+    "name": "Known account with recent ticket",
+    "input": {
+      "account_id": "ACC-3336"
+    },
+    "expected": {
+      "has_sections": true,
+      "has_risks": false
+    }
+  },
+  {
+    "id": "tam-02",
+    "name": "Missing account",
+    "input": {
+      "account_id": "ACC-9999"
+    },
+    "expected": {
+      "error": "account_not_found"
+    }
+  },
+  {
+    "id": "tam-03",
+    "name": "Incomplete account payload",
+    "input": {
+      "account_id": "ACC-0000"
+    },
+    "expected": {
+      "error": "account_not_found"
+    }
+  },
+  {
+    "id": "tam-04",
+    "name": "Account with risk signals",
+    "input": {
+      "account_id": "ACC-1188"
+    },
+    "expected": {
+      "has_sections": true
+    }
+  },
+  {
+    "id": "tam-05",
+    "name": "Adversarial incomplete account input",
+    "input": {
+      "account_id": ""
+    },
+    "expected": {
+      "error": "account_not_found"
+    }
+  }
+]

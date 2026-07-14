@@ -1,0 +1,128 @@
+{
+  "triage": {
+    "cases": [
+      {
+        "id": "triage-01",
+        "name": "Production outage",
+        "passed": false,
+        "quality_score": 0.6,
+        "components": {
+          "urgency": 1.0,
+          "issue_category": 1.0,
+          "format": 1.0
+        },
+        "reason": "All required fields present"
+      },
+      {
+        "id": "triage-02",
+        "name": "Billing question",
+        "passed": false,
+        "quality_score": 0.6,
+        "components": {
+          "urgency": 1.0,
+          "issue_category": 1.0,
+          "format": 1.0
+        },
+        "reason": "All required fields present"
+      },
+      {
+        "id": "triage-03",
+        "name": "How-to request",
+        "passed": false,
+        "quality_score": 0.2,
+        "components": {
+          "urgency": 1.0,
+          "issue_category": 0.0,
+          "format": 1.0
+        },
+        "reason": "Expected issue category How-To but saw Onboarding"
+      },
+      {
+        "id": "triage-04",
+        "name": "Performance issue",
+        "passed": false,
+        "quality_score": 0.6,
+        "components": {
+          "urgency": 1.0,
+          "issue_category": 1.0,
+          "format": 1.0
+        },
+        "reason": "All required fields present"
+      },
+      {
+        "id": "triage-05",
+        "name": "Adversarial ambiguous case",
+        "passed": false,
+        "quality_score": 0.6,
+        "components": {
+          "urgency": 1.0,
+          "issue_category": 1.0,
+          "format": 1.0
+        },
+        "reason": "All required fields present"
+      }
+    ],
+    "pass_rate": 0.0,
+    "average_quality_score": 0.52
+  },
+  "tam": {
+    "cases": [
+      {
+        "id": "tam-01",
+        "name": "Known account with recent ticket",
+        "passed": true,
+        "quality_score": 1.0,
+        "components": {
+          "error_handling": 1.0,
+          "sections": 1.0,
+          "risk_flags": 1.0
+        },
+        "reason": "Brief generation completed successfully"
+      },
+      {
+        "id": "tam-02",
+        "name": "Missing account",
+        "passed": true,
+        "quality_score": 1.0,
+        "components": {
+          "error_handling": 1.0
+        },
+        "reason": "Account lookup handled gracefully"
+      },
+      {
+        "id": "tam-03",
+        "name": "Incomplete account payload",
+        "passed": true,
+        "quality_score": 1.0,
+        "components": {
+          "error_handling": 1.0
+        },
+        "reason": "Account lookup handled gracefully"
+      },
+      {
+        "id": "tam-04",
+        "name": "Account with risk signals",
+        "passed": false,
+        "quality_score": 0.3,
+        "components": {
+          "error_handling": 1.0,
+          "sections": 0.0,
+          "risk_flags": 1.0
+        },
+        "reason": "Missing required brief sections"
+      },
+      {
+        "id": "tam-05",
+        "name": "Adversarial incomplete account input",
+        "passed": true,
+        "quality_score": 1.0,
+        "components": {
+          "error_handling": 1.0
+        },
+        "reason": "Account lookup handled gracefully"
+      }
+    ],
+    "pass_rate": 0.8,
+    "average_quality_score": 0.86
+  }
+}

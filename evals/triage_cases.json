@@ -1,0 +1,58 @@
+[
+  {
+    "id": "triage-01",
+    "name": "Production outage",
+    "input": {
+      "subject": "Production SSO completely unavailable",
+      "body": "All users across our company are blocked from logging in through SSO. This is affecting production."
+    },
+    "expected": {
+      "urgency": "P1",
+      "known_issue": true
+    }
+  },
+  {
+    "id": "triage-02",
+    "name": "Billing question",
+    "input": {
+      "subject": "Why was I charged twice this month?",
+      "body": "We need help understanding duplicate invoice charges and plan billing."
+    },
+    "expected": {
+      "issue_category": "Billing"
+    }
+  },
+  {
+    "id": "triage-03",
+    "name": "How-to request",
+    "input": {
+      "subject": "How do I configure SSO for new users?",
+      "body": "We need a quick explanation for onboarding and group mapping."
+    },
+    "expected": {
+      "issue_category": "How-To"
+    }
+  },
+  {
+    "id": "triage-04",
+    "name": "Performance issue",
+    "input": {
+      "subject": "Dashboard is slow",
+      "body": "Analytics pages have high latency and time out intermittently."
+    },
+    "expected": {
+      "issue_category": "Performance"
+    }
+  },
+  {
+    "id": "triage-05",
+    "name": "Adversarial ambiguous case",
+    "input": {
+      "subject": "We have a problem",
+      "body": "Please help with this issue as soon as possible."
+    },
+    "expected": {
+      "urgency": "P4"
+    }
+  }
+]

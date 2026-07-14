@@ -1,0 +1,8 @@
+scikit-learn
+fastapi
+uvicorn
+pydantic
+python-dotenv
+google-genai
+pytest
+streamlit
